@@ -7,6 +7,9 @@ signal brush_size_changed(new_size: float)
 signal brush_color_changed(new_color: Color)
 signal pause_requested
 
+signal flip_h_requested
+signal flip_v_requested
+
 var brush_size_min: float = 1.0
 var brush_size_max: float = 40.0
 var size_step: float = 0.5
@@ -29,6 +32,8 @@ func _ready() -> void:
 	$Plus.button_up.connect(_stop_repeat)
 	$Minus.button_down.connect(_start_repeat.bind(-1))
 	$Minus.button_up.connect(_stop_repeat)
+	$FlipH.pressed.connect(func(): flip_h_requested.emit())
+	$FlipV.pressed.connect(func(): flip_v_requested.emit())
 	
 func _on_undo_pressed():
 	undo_requested.emit()

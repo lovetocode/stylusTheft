@@ -142,6 +142,16 @@ text = "Pause
 
 [node name="PauseMenu" parent="ToolBar/Pause" unique_id=33557398 instance=ExtResource("27_gnepd")]
 
+[node name="FlipH" type="Button" parent="ToolBar" unique_id=1649874068]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Flip H"
+
+[node name="FlipV" type="Button" parent="ToolBar" unique_id=2055548664]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Flip V"
+
 [node name="GameOverLabel" type="Label" parent="." unique_id=1537817882]
 visible = false
 offset_left = 713.0

@@ -35,6 +35,9 @@ func _ready() -> void:
 	pause_menu.quit_to_menu_requested.connect(_on_quit_to_menu)
 	pause_menu.exit_requested.connect(_on_exit_requested)
 	
+	top_bar.flip_h_requested.connect(_on_flip_h)
+	top_bar.flip_v_requested.connect(_on_flip_v)
+	
 func _on_pixabay_image_ready(texture: ImageTexture) -> void:
 	reference.texture = texture
 	
@@ -115,6 +118,8 @@ func _on_exit_requested() -> void:
 	get_tree().quit()
 
 func image_source_choice():
+	reference.flip_h = false
+	reference.flip_v = false
 	if OS.has_feature("web"):
 		res_loader.load_random_image()
 		return
@@ -145,6 +150,12 @@ func image_source_choice():
 
 func _show_reference() -> void:
 	reference.visible = true
+	
+func _on_flip_h() -> void:
+	reference.flip_h = not reference.flip_h
+
+func _on_flip_v() -> void:
+	reference.flip_v = not reference.flip_v
 	
 		
 		
