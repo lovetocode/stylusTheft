@@ -114,6 +114,7 @@ func make_theme(t: Dictionary) -> Theme:
 	th.set_color("caret_color", "TextEdit", on_black)
 
 	th.set_stylebox("panel", "PanelContainer", make_box(t.black, t.border))
+	th.set_stylebox("panel", "PopupPanel", make_box(t.black, t.border))
 	th.set_color("font_color", "Label", on_black)
 		# Bigger text for the theme dropdown and its popup list
 	th.set_font_size("font_size", "OptionButton", 32)

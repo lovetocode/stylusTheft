@@ -71,20 +71,17 @@ func _process(delta: float) -> void:
 		$GameOverLabel.visible = true
 		await get_tree().create_timer(3.0).timeout
 		get_tree().change_scene_to_file("res://main.tscn")
-	
+
 func setup_top_bar():
-	
-	var viewport_height = get_viewport_rect().size.y
-	var bar_height = clamp(viewport_height * 0.08, 50, 100)
-	
-	top_bar.position = Vector2(0,0)
-	top_bar.size.x = get_viewport_rect().size.x
-	top_bar.size.y = bar_height
-	
-	var vp = get_viewport().get_visible_rect().size
+	var vp = get_viewport_rect().size
+	var bar_height = clamp(vp.y * 0.08, 50, 100)
+
+	top_bar.position = Vector2.ZERO
+	top_bar.size = Vector2(vp.x, bar_height)
+
 	reference.position = Vector2(0, bar_height)
 	reference.size = Vector2(vp.x, vp.y - bar_height)
-	
+
 	draw_layer.position.y = bar_height
 	draw_layer.bar_height = bar_height
 	

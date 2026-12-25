@@ -4,6 +4,7 @@ signal image_ready(texture: ImageTexture)
 
 @onready var search_request: HTTPRequest = $SearchRequest
 @onready var image_request: HTTPRequest = $ImageRequest
+@onready var side_bar = $SideBar
 
 const CACHE_DIR := "user://pixabay_cache/"
 const CACHE_TARGET_SIZE := 5

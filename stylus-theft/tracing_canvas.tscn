@@ -33,10 +33,8 @@ script = ExtResource("1_xrmd8")
 metadata/_edit_vertical_guides_ = [-490.0]
 
 [node name="background" type="ColorRect" parent="." unique_id=1788451266]
-offset_left = -29.0
-offset_top = -43.0
-offset_right = 2088.0
-offset_bottom = 1095.0
+offset_right = 1920.0
+offset_bottom = 1080.0
 color = Color(0.18039216, 0.18039216, 0.18039216, 1)
 
 [node name="reference" type="TextureRect" parent="." unique_id=2049516489]
@@ -76,53 +74,14 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Save"
 
-[node name="Undo" type="Button" parent="ToolBar" unique_id=450279812]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "Undo"
-
 [node name="TimeLabel" type="Label" parent="ToolBar" unique_id=73304235]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "00:00"
 
-[node name="Minus" type="Button" parent="ToolBar" unique_id=239750607]
-custom_minimum_size = Vector2(70, 0)
-clip_contents = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "-"
-
-[node name="sizeLabel" type="Label" parent="ToolBar" unique_id=586014758]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "4.5"
-
-[node name="Plus" type="Button" parent="ToolBar" unique_id=1535708974]
-custom_minimum_size = Vector2(70, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "+"
-
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="ToolBar" unique_id=1238375095]
 stream = ExtResource("9_56r6y")
 volume_db = 5.0
-
-[node name="ColorSwatch" type="Button" parent="ToolBar" unique_id=1310935442]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "Brush Color
-"
-
-[node name="ColorPickerPopup" type="PopupPanel" parent="ToolBar/ColorSwatch" unique_id=189559198]
-oversampling_override = 1.0
-size = Vector2i(306, 615)
-
-[node name="ColorPicker" type="ColorPicker" parent="ToolBar/ColorSwatch/ColorPickerPopup" unique_id=126402625]
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 302.0
-offset_bottom = 611.0
 
 [node name="Next" type="Button" parent="ToolBar" unique_id=1145362037]
 layout_mode = 2
@@ -141,13 +100,83 @@ text = "Pause
 "
 
 [node name="PauseMenu" parent="ToolBar/Pause" unique_id=33557398 instance=ExtResource("27_gnepd")]
+visible = false
 
-[node name="FlipH" type="Button" parent="ToolBar" unique_id=1649874068]
+[node name="Undo" type="Button" parent="ToolBar" unique_id=450279812]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Undo"
+
+[node name="ColorSwatch" type="Button" parent="ToolBar" unique_id=1310935442]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Brush Color
+"
+
+[node name="ColorPickerPopup" type="PopupPanel" parent="ToolBar/ColorSwatch" unique_id=189559198]
+oversampling_override = 1.0
+size = Vector2i(306, 615)
+
+[node name="ColorPicker" type="ColorPicker" parent="ToolBar/ColorSwatch/ColorPickerPopup" unique_id=126402625]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 302.0
+offset_bottom = 611.0
+
+[node name="BrushButton" type="Button" parent="ToolBar" unique_id=299876012]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Tools"
+
+[node name="BrushPopup" type="PopupPanel" parent="ToolBar" unique_id=944402983]
+unique_name_in_owner = true
+
+[node name="SideBar" type="VBoxContainer" parent="ToolBar/BrushPopup" unique_id=1172680463]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 11.0
+offset_top = 49.0
+offset_right = 103.0
+offset_bottom = 141.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Minus" type="Button" parent="ToolBar/BrushPopup/SideBar" unique_id=239750607]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
+clip_contents = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "-"
+
+[node name="sizeLabel" type="Label" parent="ToolBar/BrushPopup/SideBar" unique_id=586014758]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "4.5"
+horizontal_alignment = 1
+
+[node name="Plus" type="Button" parent="ToolBar/BrushPopup/SideBar" unique_id=1535708974]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "+"
+
+[node name="FlipH" type="Button" parent="ToolBar/BrushPopup/SideBar" unique_id=1649874068]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Flip H"
 
-[node name="FlipV" type="Button" parent="ToolBar" unique_id=2055548664]
+[node name="FlipV" type="Button" parent="ToolBar/BrushPopup/SideBar" unique_id=2055548664]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "Flip V"
